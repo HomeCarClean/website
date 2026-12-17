@@ -26,14 +26,6 @@ text {
   dominant-baseline: middle;
 }
 
-#menu {
-  transition: none !important;
-  animation: none !important;
-  will-change: transform;
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-}
-
 </style>
 
 </head>
@@ -85,11 +77,11 @@ const blurStrength = 4;
 const maximumBlur = 16;
 
 
-/* WHEEL SYNCHRONIZATION */
+/* BLUR SYNCHRONIZATION */
 
 function update() {
   const wheel = parent.document.querySelector(
-    '.wheel-image'
+    '.wheel-rotator'
   );
 
   if (wheel) {
@@ -99,8 +91,6 @@ function update() {
 
     const rotation =
       Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
-
-    menu.style.transform = `rotate(${rotation}deg)`;
 
     labels.forEach(({ text, angle }) => {
 
