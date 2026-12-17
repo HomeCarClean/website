@@ -96,11 +96,8 @@ function update() {
 
     const rotation =
       Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
-
-    menu.setAttribute(
-      'transform',
-      `rotate(${rotation} 500 500)`
-    );
+menu.style.transformOrigin = '500px 500px';
+menu.style.transform = `rotate(${rotation}deg)`;
 
     labels.forEach(({ text, angle }) => {
 
