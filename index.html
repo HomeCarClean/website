@@ -180,3 +180,37 @@
 </body>
 
 </html>
+
+<style>
+body {
+  transition: opacity 1.2s ease;
+}
+
+body.page-fade {
+  opacity: 0;
+}
+
+.wheel-menu {
+  pointer-events: auto;
+}
+</style>
+
+<script>
+const menuFrame = document.querySelector('.wheel-menu');
+
+function enableNumberFade() {
+  menuFrame.contentDocument
+    .querySelectorAll('text')
+    .forEach(number => {
+      number.addEventListener('click', () => {
+        document.body.classList.add('page-fade');
+      });
+    });
+}
+
+menuFrame.addEventListener('load', enableNumberFade);
+
+if (menuFrame.contentDocument?.readyState === 'complete') {
+  enableNumberFade();
+}
+</script>
