@@ -18,13 +18,12 @@ svg {
 }
 
 text {
-  fill: black;
   font-family: Arial, sans-serif;
   font-size: 28px;
-font-weight: 900;
-fill: #000000;
-stroke: #000000;
-stroke-width: 1px;
+  font-weight: 900;
+  fill: #000000;
+  stroke: #000000;
+  stroke-width: 1px;
   text-anchor: middle;
   dominant-baseline: middle;
 }
@@ -36,42 +35,19 @@ stroke-width: 1px;
 <body>
 
 <svg viewBox="0 0 1000 1000">
-  <g id="menu"></g>
+  <text id="menu1"
+    x="190"
+    y="500"
+    transform="rotate(0 500 500)">
+    menu 1
+  </text>
 </svg>
 
 <script>
 
-const menu = document.getElementById('menu');
+const text = document.getElementById('menu1');
 
-const words = [
-  'menu 1', 'menu 2', 'menu 3', 'menu 4',
-  'menu 5', 'menu 6', 'menu 7', 'menu 8',
-  'menu 9', 'menu 10', 'menu 11', 'menu 12'
-];
-
-const labels = [];
-
-words.forEach((word, i) => {
-  const angle = i * 30;
-
-  const text = document.createElementNS(
-    'http://www.w3.org/2000/svg',
-    'text'
-  );
-
-  text.setAttribute('x', '190');
-  text.setAttribute('y', '500');
-
-  text.setAttribute(
-    'transform',
-    `rotate(${angle} 500 500)`
-  );
-
-  text.textContent = word;
-
-  menu.appendChild(text);
-  labels.push({ text, angle });
-});
+const angle = 0;
 
 
 /* GRADUAL BLUR */
@@ -95,21 +71,17 @@ function update() {
     const rotation =
       Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
 
-    labels.forEach(({ text, angle }) => {
+    const distance = Math.abs(
+      ((angle + rotation + 180) % 360 + 360)
+      % 360 - 180
+    );
 
-      const distance = Math.abs(
-        ((angle + rotation + 180) % 360 + 360)
-        % 360 - 180
-      );
+    const blur = Math.min(
+      maximumBlur,
+      (distance / 30) * blurStrength
+    );
 
-      const blur = Math.min(
-        maximumBlur,
-        (distance / 30) * blurStrength
-      );
-
-      text.style.filter = `blur(${blur}px)`;
-
-    });
+    text.style.filter = `blur(${blur}px)`;
   }
 
   requestAnimationFrame(update);
