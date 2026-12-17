@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+<style>
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+}
+
+text {
+  fill: black;
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+</style>
+</head>
+
+<body>
+
+<svg viewBox="0 0 1000 1000">
+  <g id="menu"></g>
+</svg>
+
+<script>
+const menu = document.getElementById('menu');
+
+const words = [
+  '1', '2', '3', '4',
+  '5', '6', '7', '8',
+  '9', '10', '11', '12'
+];
+
+const labels = [];
+
+words.forEach((word, i) => {
+  const angle = i * 30;
+
+  const text = document.createElementNS(
+    'http://www.w3.org/2000/svg',
+    'text'
+  );
+
+  text.setAttribute('x', '190');
+  text.setAttribute('y', '500');
+
+  text.setAttribute(
+    'transform',
+    `rotate(${angle} 500 500)`
+  );
+
+  text.textContent = word;
+
+  menu.appendChild(text);
+  labels.push({ text, angle });
+});
+
+function update() {
+  const wheel = parent.document.querySelector(
+    '.wheel-image'
+  );
+
+  if (wheel) {
+    const matrix = new DOMMatrix(
+      parent.getComputedStyle(wheel).transform
+    );
+
+    const rotation =
+      Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
+
+    menu.setAttribute(
+      'transform',
+      `rotate(${rotation} 500 500)`
+    );
+
+    labels.forEach(({ text, angle }) => {
+      const distance = Math.abs(
+        ((angle + rotation + 180) % 360 + 360)
+        % 360 - 180
+      );
+
+      const blur = Math.min(
+        8,
+        Math.pow(distance / 30, 1.5)
+      );
+
+      text.style.filter = `blur(${blur}px)`;
+    });
+  }
+
+  requestAnimationFrame(update);
+}
+
+update();
+</script>
+
+</body>
+</html>
