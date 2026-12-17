@@ -64,5 +64,9 @@ if (wheelFrame && wheel && wheelImage) {
   tapLayer.addEventListener('contextmenu', (event) => {
     event.preventDefault();
   });
+  /* AUTOMATIC ROTATION */
 
+  setInterval(() => {
+    tapLayer.click();
+  }, 3000);
 }
