@@ -1,5 +1,5 @@
 const wheelFrame = document.querySelector('.wheel-frame');
-const wheel = document.querySelector('.wheel-image');
+const wheel = document.querySelector('.wheel-rotator');
 
 if (wheelFrame && wheel) {
   let angle = 0;
@@ -21,9 +21,6 @@ if (wheelFrame && wheel) {
     background: 'transparent',
     zIndex: '2'
   });
-
-  wheel.style.transition = 'transform 0.4s ease';
-  wheel.style.transformOrigin = '50% 50%';
 
   wheelFrame.appendChild(tapLayer);
 
