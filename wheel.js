@@ -11,8 +11,8 @@ if (wheelFrame && wheel && wheelImage) {
   /* INDIVIDUAL WHEEL ROTATION */
 
   const wheelSteps = [
-    30, // 1
-    30, // 2
+    35, // 1
+    40, // 2
     30, // 3
     30, // 4
     30, // 5
