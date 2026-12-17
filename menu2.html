@@ -25,11 +25,6 @@ text {
   text-anchor: middle;
   dominant-baseline: middle;
 }
-  #menu {
-  transition: none !important;
-  animation: none !important;
-  will-change: transform;
-}
 
 </style>
 
@@ -71,9 +66,8 @@ words.forEach((word, i) => {
 
   text.textContent = word;
 
-  menu.appendChild(text);
-  labels.push({ text, angle });
-});
+ menu.style.transformOrigin = '500px 500px';
+menu.style.transform = `rotate(${rotation}deg)`;
 
 
 /* GRADUAL BLUR */
@@ -96,8 +90,11 @@ function update() {
 
     const rotation =
       Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
-menu.style.transformOrigin = '500px 500px';
-menu.style.transform = `rotate(${rotation}deg)`;
+
+    menu.setAttribute(
+      'transform',
+      `rotate(${rotation} 500 500)`
+    );
 
     labels.forEach(({ text, angle }) => {
 
