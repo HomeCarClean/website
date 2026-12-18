@@ -78,27 +78,52 @@ tapLayer.addEventListener('click', (event) => {
 
       const rect = menuText.getBoundingClientRect();
 
-            const touchWidth = 30;
-      const touchHeight = 20;
-      let debugArea = wheel.querySelector('.menu-touch-debug');
+          const touchWidth = 160;
+      const touchHeight = 110;
 
-if (!debugArea) {
-  debugArea = document.createElement('div');
-  debugArea.className = 'menu-touch-debug';
-  wheel.appendChild(debugArea);
-}
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
 
-Object.assign(debugArea.style, {
-  position: 'absolute',
-  left: `${rect.left - touchWidth}px`,
-  top: `${rect.top - touchHeight}px`,
-  width: `${rect.width + touchWidth * 2}px`,
-  height: `${rect.height + touchHeight * 2}px`,
-  background: 'rgba(0, 255, 0, 0.25)',
-  outline: '1px solid lime',
-  pointerEvents: 'none',
-  zIndex: '10'
-});
+      const left = centerX - touchWidth * 0.35;
+      const top = centerY - touchHeight / 2;
+
+      const localX = (x - left) / touchWidth;
+      const localY = (y - top) / touchHeight;
+
+      /* TRIANGLE VISUAL DEBUG */
+
+      let debugArea = wheel.querySelector(
+        '.menu-touch-debug'
+      );
+
+      if (!debugArea) {
+        debugArea = document.createElement('div');
+        debugArea.className = 'menu-touch-debug';
+        wheel.appendChild(debugArea);
+      }
+
+      Object.assign(debugArea.style, {
+        position: 'absolute',
+        left: `${left}px`,
+        top: `${top}px`,
+        width: `${touchWidth}px`,
+        height: `${touchHeight}px`,
+        background: 'rgba(0, 255, 0, 0.25)',
+        clipPath: 'polygon(0% 0%, 100% 50%, 0% 100%)',
+        pointerEvents: 'none',
+        zIndex: '10'
+      });
+
+      /* TRIANGLE TOUCH DETECTION */
+
+      if (
+        localX >= 0 &&
+        localX <= 1 &&
+        Math.abs(localY - 0.5) <= (1 - localX) / 2
+      ) {
+        window.location.href = 'test.html';
+        return;
+      }
 
       if (
         x >= rect.left - touchWidth &&
