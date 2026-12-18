@@ -7,6 +7,8 @@ if (wheelFrame && wheel && wheelImage) {
   let angle = 0;
   let wheelAngle = 0;
   let step = 0;
+  let autoSpin;
+let resumeTimer;
 
   /* INDIVIDUAL WHEEL ROTATION */
 
@@ -52,6 +54,17 @@ tapLayer.addEventListener('click', (event) => {
   /* MENU 1 TOUCH DETECTION */
 
   if (event.isTrusted) {
+    clearInterval(autoSpin);
+clearTimeout(resumeTimer);
+
+resumeTimer = setTimeout(() => {
+  tapLayer.click();
+
+  autoSpin = setInterval(() => {
+    tapLayer.click();
+  }, 3000);
+
+}, 5000);
 
     const menuFrame = wheel.querySelector(
       'iframe[src="menu2.html"]'
@@ -146,7 +159,7 @@ clipPath: 'shape(from 0% 0%, line to 90% 40%, curve to 90% 60% with 110% 50%, li
   });
   /* AUTOMATIC ROTATION */
 
-  setInterval(() => {
-    tapLayer.click();
-  }, 3000);
+  autoSpin = setInterval(() => {
+  tapLayer.click();
+}, 3000);
 }
