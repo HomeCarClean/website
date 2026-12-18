@@ -78,11 +78,14 @@ tapLayer.addEventListener('click', (event) => {
 
       const rect = menuText.getBoundingClientRect();
 
+            const touchWidth = 30;
+      const touchHeight = 20;
+
       if (
-        x >= rect.left &&
-        x <= rect.right &&
-        y >= rect.top &&
-        y <= rect.bottom
+        x >= rect.left - touchWidth &&
+        x <= rect.right + touchWidth &&
+        y >= rect.top - touchHeight &&
+        y <= rect.bottom + touchHeight
       ) {
 
         window.location.href = 'test.html';
