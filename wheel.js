@@ -109,7 +109,7 @@ tapLayer.addEventListener('click', (event) => {
         width: `${touchWidth}px`,
         height: `${touchHeight}px`,
         background: 'rgba(0, 255, 0, 0.25)',
-        clipPath: 'polygon(0% 0%, 100% 50%, 0% 100%)',
+clipPath: 'shape(from 0% 0%, line to 90% 40%, curve to 90% 60% with 110% 50%, line to 0% 100%, close)',
         pointerEvents: 'none',
         zIndex: '10'
       });
