@@ -80,6 +80,25 @@ tapLayer.addEventListener('click', (event) => {
 
             const touchWidth = 30;
       const touchHeight = 20;
+      let debugArea = wheel.querySelector('.menu-touch-debug');
+
+if (!debugArea) {
+  debugArea = document.createElement('div');
+  debugArea.className = 'menu-touch-debug';
+  wheel.appendChild(debugArea);
+}
+
+Object.assign(debugArea.style, {
+  position: 'absolute',
+  left: `${rect.left - touchWidth}px`,
+  top: `${rect.top - touchHeight}px`,
+  width: `${rect.width + touchWidth * 2}px`,
+  height: `${rect.height + touchHeight * 2}px`,
+  background: 'rgba(0, 255, 0, 0.25)',
+  outline: '1px solid lime',
+  pointerEvents: 'none',
+  zIndex: '10'
+});
 
       if (
         x >= rect.left - touchWidth &&
