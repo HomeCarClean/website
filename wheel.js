@@ -47,7 +47,52 @@ if (wheelFrame && wheel && wheelImage) {
 
   wheelFrame.appendChild(tapLayer);
 
-  tapLayer.addEventListener('click', () => {
+tapLayer.addEventListener('click', (event) => {
+
+  /* MENU 1 TOUCH DETECTION */
+
+  if (event.isTrusted) {
+
+    const menuFrame = wheel.querySelector(
+      'iframe[src="menu2.html"]'
+    );
+
+    const menuText = menuFrame?.contentDocument
+      ?.getElementById('menu1');
+
+    if (menuText) {
+
+      const matrix = new DOMMatrix(
+        getComputedStyle(wheel).transform
+      );
+
+      const frame = wheelFrame.getBoundingClientRect();
+
+      const point = new DOMPoint(
+        event.clientX - frame.left - frame.width / 2,
+        event.clientY - frame.top - frame.height / 2
+      ).matrixTransform(matrix.inverse());
+
+      const x = point.x + frame.width / 2;
+      const y = point.y + frame.height / 2;
+
+      const rect = menuText.getBoundingClientRect();
+
+      if (
+        x >= rect.left &&
+        x <= rect.right &&
+        y >= rect.top &&
+        y <= rect.bottom
+      ) {
+
+        window.location.href = 'test.html';
+        return;
+
+      }
+
+    }
+
+  }
 
     angle += 30;
     wheelAngle += wheelSteps[step];
