@@ -145,7 +145,20 @@
       pointer-events: none;
       z-index: 1;
     }
+/* MENU SELECTION FADE */
 
+.dauntless-logo,
+.dauntless-plate,
+.wheel-area {
+  transition: opacity 0.8s ease;
+}
+
+body.menu-selected .dauntless-logo,
+body.menu-selected .dauntless-plate,
+body.menu-selected .wheel-area {
+  opacity: 0;
+  pointer-events: none;
+}
   </style>
 
 </head>
