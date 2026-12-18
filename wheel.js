@@ -125,18 +125,6 @@ tapLayer.addEventListener('click', (event) => {
         return;
       }
 
-      if (
-        x >= rect.left - touchWidth &&
-        x <= rect.right + touchWidth &&
-        y >= rect.top - touchHeight &&
-        y <= rect.bottom + touchHeight
-      ) {
-
-        window.location.href = 'test.html';
-        return;
-
-      }
-
     }
 
   }
