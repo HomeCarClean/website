@@ -134,7 +134,14 @@ clipPath: 'shape(from 0% 0%, line to 90% 40%, curve to 90% 60% with 110% 50%, li
         localX <= 1 &&
         Math.abs(localY - 0.5) <= (1 - localX) / 2
       ) {
-        window.location.href = 'test.html';
+clearInterval(autoSpin);
+clearTimeout(resumeTimer);
+
+document.body.classList.add('menu-selected');
+
+setTimeout(() => {
+  window.location.href = 'test.html';
+}, 800);
         return;
       }
 
