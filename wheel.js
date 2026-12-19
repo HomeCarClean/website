@@ -103,6 +103,30 @@ resumeTimer = setTimeout(() => {
       const localX = (x - left) / touchWidth;
       const localY = (y - top) / touchHeight;
 
+      /* TRIANGLE VISUAL DEBUG */
+
+      let debugArea = wheel.querySelector(
+        '.menu-touch-debug'
+      );
+
+      if (!debugArea) {
+        debugArea = document.createElement('div');
+        debugArea.className = 'menu-touch-debug';
+        wheel.appendChild(debugArea);
+      }
+
+      Object.assign(debugArea.style, {
+        position: 'absolute',
+        left: `${left}px`,
+        top: `${top}px`,
+        width: `${touchWidth}px`,
+        height: `${touchHeight}px`,
+        background: 'rgba(0, 255, 0, 0.25)',
+clipPath: 'shape(from 0% 0%, line to 90% 40%, curve to 90% 60% with 110% 50%, line to 0% 100%, close)',
+        pointerEvents: 'none',
+        zIndex: '10'
+      });
+
       /* TRIANGLE TOUCH DETECTION */
 
       if (
@@ -140,24 +164,6 @@ setTimeout(() => {
   tapLayer.addEventListener('contextmenu', (event) => {
     event.preventDefault();
   });
-  /* WHEEL BACKGROUND BLUR */
-
-const wheelBlur = document.createElement('div');
-
-Object.assign(wheelBlur.style, {
-  position: 'absolute',
-  inset: '0',
-  borderRadius: '50%',
-  background: 'transparent',
-  backdropFilter: 'blur(1.5px)',
-  webkitBackdropFilter: 'blur(1.5px)',
-  pointerEvents: 'none',
-  zIndex: '0'
-});
-
-wheelFrame.prepend(wheelBlur);
-
-wheel.style.zIndex = '1';
   /* AUTOMATIC ROTATION */
 
   autoSpin = setInterval(() => {
