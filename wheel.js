@@ -140,56 +140,24 @@ setTimeout(() => {
   tapLayer.addEventListener('contextmenu', (event) => {
     event.preventDefault();
   });
-  /* PERMANENT MENU BLUR */
+  /* WHEEL BACKGROUND BLUR */
 
-const blurFrame = wheel.querySelector(
-  'iframe[src="menu2.html"]'
-);
+const wheelBlur = document.createElement('div');
 
-function showMenuBlur() {
+Object.assign(wheelBlur.style, {
+  position: 'absolute',
+  inset: '0',
+  borderRadius: '50%',
+  background: 'transparent',
+  backdropFilter: 'blur(8px)',
+  webkitBackdropFilter: 'blur(8px)',
+  pointerEvents: 'none',
+  zIndex: '0'
+});
 
-  const menuText = blurFrame?.contentDocument
-    ?.getElementById('menu1');
+wheelFrame.prepend(wheelBlur);
 
-  if (!menuText) return;
-
-  const rect = menuText.getBoundingClientRect();
-
-  const touchWidth = 160;
-  const touchHeight = 110;
-
-  const centerX = rect.left + rect.width / 2;
-  const centerY = rect.top + rect.height / 2;
-
-  let debugArea = wheel.querySelector(
-    '.menu-touch-debug'
-  );
-
-  if (!debugArea) {
-    debugArea = document.createElement('div');
-    debugArea.className = 'menu-touch-debug';
-    wheel.appendChild(debugArea);
-  }
-
-  Object.assign(debugArea.style, {
-    position: 'absolute',
-    left: `${centerX - touchWidth * 0.35}px`,
-    top: `${centerY - touchHeight / 2}px`,
-    width: `${touchWidth}px`,
-    height: `${touchHeight}px`,
-    background: 'transparent',
-    backdropFilter: 'blur(8px)',
-    webkitBackdropFilter: 'blur(8px)',
-    clipPath: 'shape(from 0% 0%, line to 90% 40%, curve to 90% 60% with 110% 50%, line to 0% 100%, close)',
-    pointerEvents: 'none',
-    zIndex: '10'
-  });
-
-}
-
-blurFrame?.addEventListener('load', showMenuBlur);
-
-showMenuBlur();
+wheel.style.zIndex = '1';
   /* AUTOMATIC ROTATION */
 
   autoSpin = setInterval(() => {
