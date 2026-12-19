@@ -103,30 +103,6 @@ resumeTimer = setTimeout(() => {
       const localX = (x - left) / touchWidth;
       const localY = (y - top) / touchHeight;
 
-      /* TRIANGLE VISUAL DEBUG */
-
-      let debugArea = wheel.querySelector(
-        '.menu-touch-debug'
-      );
-
-      if (!debugArea) {
-        debugArea = document.createElement('div');
-        debugArea.className = 'menu-touch-debug';
-        wheel.appendChild(debugArea);
-      }
-
-      Object.assign(debugArea.style, {
-        position: 'absolute',
-        left: `${left}px`,
-        top: `${top}px`,
-        width: `${touchWidth}px`,
-        height: `${touchHeight}px`,
-        background: 'rgba(0, 255, 0, 0.25)',
-clipPath: 'shape(from 0% 0%, line to 90% 40%, curve to 90% 60% with 110% 50%, line to 0% 100%, close)',
-        pointerEvents: 'none',
-        zIndex: '10'
-      });
-
       /* TRIANGLE TOUCH DETECTION */
 
       if (
@@ -164,6 +140,56 @@ setTimeout(() => {
   tapLayer.addEventListener('contextmenu', (event) => {
     event.preventDefault();
   });
+  /* PERMANENT MENU BLUR */
+
+const blurFrame = wheel.querySelector(
+  'iframe[src="menu2.html"]'
+);
+
+function showMenuBlur() {
+
+  const menuText = blurFrame?.contentDocument
+    ?.getElementById('menu1');
+
+  if (!menuText) return;
+
+  const rect = menuText.getBoundingClientRect();
+
+  const touchWidth = 160;
+  const touchHeight = 110;
+
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  let debugArea = wheel.querySelector(
+    '.menu-touch-debug'
+  );
+
+  if (!debugArea) {
+    debugArea = document.createElement('div');
+    debugArea.className = 'menu-touch-debug';
+    wheel.appendChild(debugArea);
+  }
+
+  Object.assign(debugArea.style, {
+    position: 'absolute',
+    left: `${centerX - touchWidth * 0.35}px`,
+    top: `${centerY - touchHeight / 2}px`,
+    width: `${touchWidth}px`,
+    height: `${touchHeight}px`,
+    background: 'transparent',
+    backdropFilter: 'blur(8px)',
+    webkitBackdropFilter: 'blur(8px)',
+    clipPath: 'shape(from 0% 0%, line to 90% 40%, curve to 90% 60% with 110% 50%, line to 0% 100%, close)',
+    pointerEvents: 'none',
+    zIndex: '10'
+  });
+
+}
+
+blurFrame?.addEventListener('load', showMenuBlur);
+
+showMenuBlur();
   /* AUTOMATIC ROTATION */
 
   autoSpin = setInterval(() => {
