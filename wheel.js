@@ -149,8 +149,8 @@ Object.assign(wheelBlur.style, {
   inset: '0',
   borderRadius: '50%',
   background: 'transparent',
-  backdropFilter: 'blur(8px)',
-  webkitBackdropFilter: 'blur(8px)',
+  backdropFilter: 'blur(1.5px)',
+  webkitBackdropFilter: 'blur(1.5px)',
   pointerEvents: 'none',
   zIndex: '0'
 });
